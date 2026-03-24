@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/img/Favicon.ico">
+    <title>PawZen - Bienestar Animal</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <link rel="stylesheet" href="./assets/css/index.css">
+</head>
+
+<body>
+    <canvas id="canvas-huellas"></canvas>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="assets/img/LogoNav.webp" alt="Logo PawZen" width="80" class="d-inline-block align-text-top me-2">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center align-items-center"> 
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quienes-somos">Quiénes Somos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pages/shop.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./assets/docs/portafolio.pdf" target="_blank">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonios">Comunidad</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link-cuenta nav-link btn btn-outline-primary ms-lg-3 px-4 rounded-pill" href="pages/login.html">Mi Cuenta</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="pawzenCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#pawzenCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#pawzenCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#pawzenCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#pawzenCarousel" data-bs-slide-to="3"></button>
+        </div>
+
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="assets/img/Slide1.webp" class="d-none d-lg-block w-100 h-100" alt="PawZen Desktop" style="object-fit: cover; object-position: right center;">
+                <img src="assets/img/Slide1vert.webp" class="d-block d-lg-none w-100 h-100" alt="PawZen Mobile" style="object-fit: cover; object-position: center top;">
+                <div class="carousel-caption-custom">
+                    <div class="container">
+                        <h1 class="display-3">Vivir en equilibrio, <br><span class="text-yellow">crecer en familia.</span></h1>
+                        <p class="lead">El bienestar de tu mascota y el tuyo en un solo ecosistema.</p>
+                        <a href="pages/shop.html" class="btn btn-paw btn-lg px-5 shadow">Explorar Tienda</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="assets/img/Slide2.webp" class="d-none d-lg-block w-100 h-100" alt="Personalizados PawZen" style="object-fit: cover; object-position: right center;">
+                <img src="assets/img/Slide2vert.webp" class="d-block d-lg-none w-100 h-100" alt="Personalizados Mobile" style="object-fit: cover; object-position: center top;">
+                <div class="carousel-caption-custom">
+                    <div class="container">
+                        <h1 class="display-3 fw-bold">Tu amor en <br><span class="text-yellow">cada detalle.</span></h1>
+                        <p class="lead fw-normal">Buzos "matchy" y accesorios diseñados con la esencia de tu mejor amigo.</p>
+                        <a href="https://wa.me/573151809164?text=Hola!%20Quiero%20diseñar%20un%20producto%20personalizado%20🐾" target="_blank" class="btn btn-paw btn-lg px-5 shadow">Diseñar ahora</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="assets/img/Slide3.webp" class="d-none d-lg-block w-100 h-100" alt="Educación PawZen" style="object-fit: cover; object-position: right center;">
+                <img src="assets/img/Slide3vert.webp" class="d-block d-lg-none w-100 h-100" alt="Educación Mobile" style="object-fit: cover; object-position: center top;">
+                <div class="carousel-caption-custom">
+                    <div class="container">
+                        <h1 class="display-3 fw-bold">Aprende a <br><span class="text-yellow">entender su lenguaje.</span></h1>
+                        <p class="lead fw-normal">Recursos y guías digitales para una convivencia consciente y feliz.</p>
+                        <a href="https://wa.me/573151809164?text=Hola!%20Me%20interesa%20la%20academia%20digital%20🎓" target="_blank" class="btn btn-paw btn-lg px-5 shadow">Ver Academia</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="assets/img/Slide4.webp" ... >
+                <div class="carousel-caption-custom">
+                    <div class="container">
+                        <h1 class="display-3 fw-bold">Vivir en <br><span class="text-yellow">equilibrio.</span></h1>
+                        <p class="lead fw-normal">Acompañamiento profesional para el bienestar físico y emocional de tu familia multiespecie.</p>
+                        
+                        <a href="./assets/docs/portafolio.pdf" target="_blank" class="btn btn-paw btn-lg px-5 shadow">
+                            Descargar Portafolio PDF
+                        </a>
+                    </div>
+                </div>
+            </div>      
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#pawzenCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#pawzenCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </header>
+
+    <section id="pilares" class="py-5">
+        <div class="container text-center py-5">
+            <h2 class="section-title">Nuestro Ecosistema de Bienestar</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 shadow-sm p-4 card-eco card-salud">
+                        <div class="feature-icon mb-3"><i class="fa-solid fa-kit-medical fa-2x"></i></div>
+                        <h5 class="fw-bold">Salud & Cuidado</h5>
+                        <p class="small text-muted">Suplementos, snacks naturales y herramientas de limpieza.</p>
+                        <a href="pages/shop.html" class="mt-auto fw-bold text-decoration-none link-eco">Ver Tienda →</a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 shadow-sm p-4 card-eco card-personalizados">
+                        <div class="feature-icon mb-3"><i class="fa-solid fa-palette fa-2x"></i></div>
+                        <h5 class="fw-bold">Personalizados</h5>
+                        <p class="small text-muted">Buzos "matchy", mugs y agendas. Diseños únicos.</p>
+                        <a href="https://wa.me/573151809164?text=Hola!%20Quiero%20crear%20mi%20propio%20diseño%20🎨" target="_blank" class="mt-auto fw-bold text-decoration-none link-eco">Crear el mío →</a>
+                    </div>
+                </div>
+
+<div class="col-md-3">
+    <div class="card h-100 border-0 shadow-sm p-4 card-eco card-servicios">
+        <div class="feature-icon mb-3"><i class="fa-solid fa-spa fa-2x"></i></div>
+        <h5 class="fw-bold">Servicios Zen</h5>
+        <p class="small text-muted">Cuidado, transporte y hotel. Conoce nuestra oferta completa.</p>
+        
+        <a href="./assets/docs/portafolio.pdf" 
+   target="_blank" 
+   class="mt-auto btn btn-sm btn-outline-primary rounded-pill fw-bold">
+   Ver Catálogo PDF <i class="fa-solid fa-file-pdf ms-1"></i>
+</a>
+    </div>
+</div>
+
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 shadow-sm p-4 card-eco card-educacion">
+                        <div class="feature-icon mb-3"><i class="fa-solid fa-graduation-cap fa-2x"></i></div>
+                        <h5 class="fw-bold">Educación Digital</h5>
+                        <p class="small text-muted">E-books y cursos para convertirte en un gran tutor.</p>
+                        <a href="https://wa.me/573151809164?text=Hola!%20Quiero%20saber%20más%20sobre%20Educación%20Digital%20💻" target="_blank" class="mt-auto fw-bold text-decoration-none link-eco">Explorar →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonios" class="py-5 fondo-testimonios-marca">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="titulo-testimonios">Lo que dicen de nosotros</h2>
+                <p class="text-white-50">Testimonios reales de nuestra comunidad en Google Business</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card card-testimonio border-0 shadow p-4 h-100 rounded-4 border-naranja">
+                        <div class="d-flex mb-3 text-warning">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="small fst-italic text-dark">"Es la primera vez que 'Bala' a sus 5 meses y 2 semanas se quedaba sin nuestra compañía pero estuvimos, mi esposo y yo, diariamente enterados por WP que PawZen le brindó en 4 días todo lo necesario en cuidados, diversión y calor de hogar como si estuviera con nosotros.."</p>
+                        <div class="d-flex align-items-center mt-auto pt-3">
+                            <img src="https://ui-avatars.com/api/?name=Alejandra+Quintero&background=ec802d&color=fff" class="rounded-circle me-3" width="45" alt="Alejandra Q.">
+                            <div>
+                                <h6 class="mb-0 fw-bold">Alejandra Quintero</h6>
+                                <small class="text-muted">Tutora de Bala</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-testimonio border-0 shadow p-4 h-100 rounded-4 border-teal">
+                        <div class="d-flex mb-3 text-warning">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="small fst-italic text-dark">"En mejores manos no pude dejar a mis chiquitos, la mejor decisión tomada, 1000/10 súper recomendadas."</p>
+                        <div class="d-flex align-items-center mt-auto pt-3">
+                            <img src="https://ui-avatars.com/api/?name=Julian+Rodriguez&background=20b2aa&color=fff" class="rounded-circle me-3" width="45" alt="Julian R.">
+                            <div>
+                                <h6 class="mb-0 fw-bold">Julian Rodriguez</h6>
+                                <small class="text-muted">Tutor de los italianos</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-testimonio border-0 shadow p-4 h-100 rounded-4 border-morado">
+                        <div class="d-flex mb-3 text-warning">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="small fst-italic text-dark">"Con PawZen realicé las bitácoras de bienestar para mis dos peluditos, totalmente personalizadas. Allí tengo el cronograma de vacunas y toda la información esencial..."</p>
+                        <div class="d-flex align-items-center mt-auto pt-3">
+                            <img src="https://ui-avatars.com/api/?name=Manuel+Mejia&background=672e8c&color=fff" class="rounded-circle me-3" width="45" alt="Manuel M.">
+                            <div>
+                                <h6 class="mb-0 fw-bold">Manuel Mejía</h6>
+                                <small class="text-muted">Tutor de Lupe & Logan</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="https://share.google/gB9hh066u6rCp9cZD" target="_blank" class="btn btn-google-reviews">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" width="18" class="me-2" alt="Google">
+                    Leer más reseñas en Google
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="quienes-somos" class="py-5 position-relative overflow-hidden">
+        <div class="paw-bg-overlay"></div>
+        <div class="container position-relative z-1">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="position-relative p-3">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=800&auto=format&fit=crop" 
+                             alt="Mascotas felices PawZen" 
+                             class="img-fluid rounded-5 shadow-lg border border-4 border-white">
+                        <div class="floating-heart position-absolute top-0 start-0 translate-middle bg-white p-3 rounded-circle shadow">
+                            <i class="fa-solid fa-heart fa-2x text-danger"></i>
+                        </div>
+                        <div class="floating-paw position-absolute bottom-0 end-0 translate-middle bg-purple p-3 rounded-circle shadow">
+                            <i class="fa-solid fa-paw fa-2x text-white"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="ps-lg-4">
+                        <span class="badge bg-purple-light text-purple rounded-pill px-3 py-2 mb-3 fw-bold">Nuestra Esencia</span>
+                        <h2 class="display-5 fw-bold text-dark mb-4">Más que una empresa, somos <span class="text-purple">familia multiespecie</span>.</h2>
+                        <p class="text-muted fs-5 mb-5">
+                            En PawZen, entendemos que tu mascota no es solo un animal, es un miembro fundamental de tu hogar. Nos dedicamos a mejorar su calidad de vida con productos seleccionados y servicios llenos de amor y profesionalismo.
+                        </p>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card h-100 border-0 shadow-sm p-4 rounded-4 bg-white">
+                                    <h5 class="fw-bold"><i class="fa-solid fa-rocket text-purple me-2"></i>Misión</h5>
+                                    <p class="card-text text-muted small">Bienestar integral a mascotas y tranquilidad a sus familias.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100 border-0 shadow-sm p-4 rounded-4 bg-white">
+                                    <h5 class="fw-bold"><i class="fa-solid fa-eye text-success me-2"></i>Visión</h5>
+                                    <p class="card-text text-muted small">Ser referente en Cali de amor y cuidado animal.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-purple">¡Ponte en contacto! 🐾</h2>
+                <p class="text-muted">¿Tienes dudas sobre nuestros productos o servicios? Estamos para ayudarte.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4 text-center">
+                        <i class="fa-brands fa-whatsapp fa-3x text-success mb-3"></i>
+                        <h5 class="fw-bold">WhatsApp</h5>
+                        <a href="https://wa.me/573151809164" target="_blank" class="btn btn-outline-success rounded-pill">Enviar mensaje</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4 text-center">
+                        <i class="fa-solid fa-envelope fa-3x text-primary mb-3"></i>
+                        <h5 class="fw-bold">Correo Electrónico</h5>
+                        <a href="mailto:hola@pawzen.co" class="text-decoration-none fw-bold text-purple">pawzen.co@gmail.com</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4 text-center">
+                        <i class="fa-solid fa-clock fa-3x text-warning mb-3"></i>
+                        <h5 class="fw-bold">Horario de Atención</h5>
+                        <p class="text-muted small">Lun - Vie: 8am - 6pm / Sáb: 9am - 1pm</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-pawzen pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 text-center text-lg-start">
+                    <img src="assets/img/LogoNav.webp" alt="PawZen Logo" width="120" class="mb-3">
+                    <p class="text-muted small">Tu amor en cada detalle.</p>
+                    <div class="social-icons mt-3">
+                        <a href="https://www.instagram.com/pawzen.co/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/PawZen.co" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://wa.me/573151809164" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <h6 class="footer-title">Ecosistema</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="pages/shop.html">Tienda</a></li>
+                        <li><a href="#quienes-somos">Quiénes Somos</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <h6 class="footer-title">Soporte</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#contacto">Contacto</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 text-center text-lg-start">
+                    <h6 class="footer-title">Únete a la Manada</h6>
+                    <form class="input-group">
+                        <input type="email" class="form-control form-control-sm rounded-start-pill" placeholder="Tu email...">
+                        <button class="btn btn-unirme btn-sm rounded-end-pill px-3" type="button">Unirme</button>
+                    </form>
+                </div>
+            </div>
+            <hr class="mt-5 mb-4 opacity-10">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="small text-muted mb-0">&copy; 2026 PawZen. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="pages/admin-login.html" class="text-decoration-none text-muted fw-bold small">Acceso Staff Admin</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/573151809164?text=¡Hola%20PawZen!%20Vengo%20desde%20la%20página%20web%20y%20necesito%20ayuda." 
+   class="whatsapp-float" 
+   target="_blank">
+   <i class="fa-brands fa-whatsapp my-float"></i>
+</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

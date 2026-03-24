@@ -1,0 +1,345 @@
+/* 🐾 PAWZEN - INDEX ESPECÍFICO */
+
+/* 1. Hero Carrusel */
+.carousel-item { 
+    height: 85vh; 
+    min-height: 500px; 
+    background: var(--p-dark); 
+}
+
+.carousel-item img { 
+    height: 100%; 
+    width: 100%; 
+    object-fit: cover; 
+    filter: brightness(0.6); /* Un poco más oscuro para que resalte la BrotherFont */
+}
+
+.carousel-caption-custom {
+    position: absolute; 
+    top: 50%; 
+    left: 8%; 
+    transform: translateY(-50%);
+    z-index: 10; 
+    color: white; 
+    text-align: left;
+}
+
+/* Aplicando BrotherFont y color naranja al título del carrusel */
+.carousel-caption-custom h1 { 
+    font-family: 'BrotherFont', sans-serif !important; 
+    font-size: 5rem; 
+    line-height: 0.85; 
+    margin-bottom: 25px;
+    color: var(--p-white); /* O var(--p-yellow) si quieres que resalte más */
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+.carousel-caption-custom p {
+    font-size: 1.2rem;
+    max-width: 500px;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+/* 2. Secciones de Categorías (Ecosistema) */
+.section-padding { padding: 80px 0; }
+
+.section-title {
+    font-family: 'BrotherFont', sans-serif !important;
+    color: var(--p-purple);
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5rem;
+}
+
+.category-card {
+    border-radius: 30px; 
+    overflow: hidden; 
+    position: relative;
+    height: 350px; 
+    cursor: pointer; 
+    transition: 0.4s ease-in-out;
+    border: none;
+}
+
+.category-card img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    transition: 0.6s; 
+}
+
+.category-card:hover img { 
+    transform: scale(1.1); 
+}
+
+/* Overlay con el púrpura de la marca */
+.category-overlay {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(103, 46, 140, 0.5); /* Usando el valor de var(--p-purple) con transparencia */
+    display: flex; 
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.category-card:hover .category-overlay {
+    background: rgba(236, 128, 45, 0.7); /* Cambia al naranja PawZen al pasar el mouse */
+}
+
+.category-overlay h3 { 
+    color: white; 
+    font-family: 'BrotherFont', sans-serif !important;
+    font-size: 1.8rem;
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+}
+
+/* 3. Ajuste para los Testimonios en el Index */
+.testimonio-item {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    height: 100%;
+    border-bottom: 4px solid var(--p-yellow);
+}
+
+/* 🐾 ESTILOS PARA EL CARRUSEL PAWZEN */
+
+/* Clase para el resaltado amarillo (sustituye al var--paw-yellow) */
+.text-yellow {
+    color: var(--p-yellow) !important;
+}
+
+/* Botón unificado para evitar estilos en línea */
+.btn-paw {
+    background-color: var(--p-orange) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn-paw:hover {
+    background-color: var(--p-purple) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(103, 46, 140, 0.4) !important;
+}
+
+/* Sombras para mejorar legibilidad sobre imágenes */
+.carousel-caption-custom h1 {
+    font-family: 'BrotherFont', sans-serif !important;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.carousel-caption-custom p {
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* 🐾 ESTILOS ECOSISTEMA DE BIENESTAR */
+
+.section-title {
+    font-family: 'BrotherFont', sans-serif !important;
+    font-size: 3rem;
+    color: var(--p-purple);
+    margin-bottom: 3rem;
+}
+
+.card-eco {
+    transition: transform 0.3s ease, shadow 0.3s ease;
+    border-radius: 20px !important;
+}
+
+.card-eco:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+/* Colores por tarjeta (Fondo suave + Borde fuerte + Icono fuerte) */
+
+/* Naranja */
+.card-salud { background-color: #fffaf0 !important; border-bottom: 5px solid var(--p-orange) !important; }
+.card-salud i, .card-salud h5, .card-salud .link-eco { color: var(--p-orange) !important; }
+
+/* Amarillo */
+.card-personalizados { background-color: #fffdf2 !important; border-bottom: 5px solid var(--p-yellow) !important; }
+.card-personalizados i, .card-personalizados h5, .card-personalizados .link-eco { color: #d4a017 !important; } /* Un tono más oscuro para legibilidad */
+
+/* Verde/Teal (Ajustado a tu marca) */
+.card-servicios { background-color: #f0ffff !important; border-bottom: 5px solid #20b2aa !important; }
+.card-servicios i, .card-servicios h5, .card-servicios .link-eco { color: #20b2aa !important; }
+
+/* Morado */
+.card-educacion { background-color: #f6f0fa !important; border-bottom: 5px solid var(--p-purple) !important; }
+.card-educacion i, .card-educacion h5, .card-educacion .link-eco { color: var(--p-purple) !important; }
+
+/* 🐾 SECCIÓN TESTIMONIOS ESTILO MARCA */
+
+.fondo-testimonios-marca {
+    background-color: #f3eff9; /* Moradito muy suave, igual que la card de educación */
+}
+
+.titulo-testimonios {
+    font-family: 'BrotherFont', sans-serif !important;
+    font-size: 3.5rem;
+    color: var(--p-purple); /* Lo ponemos morado fuerte para que destaque o blanco si prefieres */
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.card-testimonio {
+    transition: transform 0.3s ease;
+    border-radius: 20px !important;
+}
+
+.card-testimonio:hover {
+    transform: scale(1.03);
+}
+
+/* Bordes inferiores de colores de marca */
+.border-naranja { border-bottom: 5px solid var(--p-orange) !important; }
+.border-teal { border-bottom: 5px solid #20b2aa !important; }
+.border-morado { border-bottom: 5px solid var(--p-purple) !important; }
+
+/* Botón de Google */
+.btn-google-reviews {
+    background-color: white !important;
+    border: none !important;
+    border-radius: 50px !important;
+    padding: 12px 25px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+    color: var(--p-dark) !important;
+    transition: 0.3s !important;
+}
+
+.btn-google-reviews:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15) !important;
+    background-color: #f8f8f8 !important;
+}
+
+/* 🐾 PAWZEN - FOOTER IDENTITY */
+
+.footer-pawzen {
+    background-color: #ffffff !important;
+    border-top: 1px solid #eee;
+}
+
+/* Títulos en Morado BrotherFont */
+.footer-title {
+    font-family: "monserrat", sans-serif !important;
+    color: var(--p-purple);
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    text-transform: capitalize;
+    font-size: 1.2rem;
+}
+
+/* Enlaces en Gris/Negro */
+.footer-pawzen a {
+    color: #555 !important;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-pawzen a:hover {
+    color: var(--p-purple) !important;
+    padding-left: 5px;
+}
+
+/* Línea Divisora Lateral (Solo en desktop) */
+@media (min-width: 992px) {
+    .border-divisor {
+        border-right: 1px solid #eee;
+        padding-right: 40px;
+    }
+}
+
+/* Redes Sociales Negro/Gris con Hover Naranja */
+.social-icons a {
+    color: #444 !important;
+    font-size: 1.3rem;
+    margin-right: 15px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--p-orange) !important;
+    transform: translateY(-3px);
+}
+
+/* Botón Unirme Morado */
+.btn-unirme {
+    background-color: var(--p-purple) !important;
+    color: white !important;
+    border: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-unirme:hover {
+    background-color: var(--p-orange) !important;
+    transform: scale(1.05);
+}
+
+/* --- ESTILOS EXTRA PARA QUIÉNES SOMOS --- */
+
+/* Colores PawZen Suaves */
+.bg-purple-light {
+    background-color: rgba(103, 46, 140, 0.1); /* Tu morado con opacidad */
+}
+.bg-success-light {
+    background-color: rgba(25, 135, 84, 0.1); /* El verde de Bootstrap con opacidad */
+}
+.text-purple {
+    color: #672e8c; /* Tu morado oficial */
+}
+
+/* Efectos de Movimiento (Llamativos) */
+@keyframes beat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+.animate-beat {
+    animation: beat 1.5s infinite;
+}
+
+/* Fondo de Huellas Sutil */
+.paw-bg-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('../assets/img/huellas-pattern.webp'); /* Necesitas una imagen de patrón de huellas */
+    opacity: 0.03; /* Muy, muy transparente */
+    z-index: 0;
+}
+
+/* Efecto al pasar el mouse por las tarjetas */
+.hover-translate-y {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-translate-y:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 1rem 3rem rgba(0,0,0,0.1) !important;
+}
+
+/* Botón Morado PawZen */
+.btn-purple {
+    background-color: #672e8c;
+    color: white;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+.btn-purple:hover {
+    background-color: #51226f;
+    color: white;
+}

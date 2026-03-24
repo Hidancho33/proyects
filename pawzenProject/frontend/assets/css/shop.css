@@ -1,0 +1,107 @@
+/* 🐾 ESTILOS EXCLUSIVOS PARA SHOP.HTML */
+.product-card {
+    border: none; border-radius: 24px; background: #fff;
+    transition: 0.4s ease; overflow: hidden; height: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.product-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+.product-img { height: 280px; width: 100%; object-fit: cover; }
+.price-tag { color: var(--p-purple); font-weight: 700; font-size: 1.2rem; }
+.btn-detail { background: var(--p-orange); color: white; border-radius: 12px; font-weight: bold; }
+
+/* Estilo para los botones de categoría */
+.btn-outline-purple {
+    color: #672e8c;
+    border-color: #672e8c;
+    background: transparent;
+    transition: 0.3s;
+}
+
+.btn-outline-purple:hover, 
+.btn-outline-purple.active {
+    background-color: #672e8c !important;
+    color: white !important;
+    border-color: #672e8c;
+}
+
+/* Estilo para el selector de ordenamiento */
+#orden-precio {
+    border: 1px solid #672e8c;
+    color: #672e8c;
+    font-weight: 500;
+}
+
+#orden-precio:focus {
+    box-shadow: 0 0 0 0.25rem rgba(103, 46, 140, 0.25);
+    border-color: #672e8c;
+}
+
+/* Botón Volver Estilizado */
+        .btn-volver-vitrina {
+            text-decoration: none;
+            color: #672e8c;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        .btn-volver-vitrina:hover {
+            color: #ec802d;
+            transform: translateX(-5px);
+        }
+
+        .contenedor-img-principal {
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 1 / 1;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #main-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .thumb-img {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .thumb-img:hover, .thumb-img.active { border-color: #672e8c; }
+
+        /* Punto 2: Botón con letras blancas fijas */
+        .btn-zen-cart {
+            background: #672e8c;
+            color: white !important; /* Forzamos blanco */
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+            height: 55px;
+        }
+        .btn-zen-cart:hover:not(:disabled) {
+            background: #ec802d !important; 
+            color: white !important; /* Mantiene blanco en hover */
+            transform: scale(1.02);
+        }
+        .btn-zen-cart:disabled { background: #d1d1d1; cursor: not-allowed; }
+
+        .variante-btn {
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            transition: 0.3s;
+        }
+        .variante-btn.active { border: 2px solid #672e8c; background: #f3e9f7; }

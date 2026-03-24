@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - PawZen</title>
+    <link rel="icon" type="image/png" href="../assets/img/Favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light admin-body">
+
+    <div class="d-flex" id="wrapper">
+        <div class="bg-white shadow-sm" id="sidebar-wrapper">
+            <div class="sidebar-heading p-4 text-center">
+                <img src="../assets/img/LogoNav.webp" width="80" alt="Logo">
+                <h5 class="fw-bold mt-3" style="color: #672e8c;">Panel PawZen</h5>
+            </div>
+            <nav class="list-group list-group-flush px-3" id="admin-menu">
+                <button onclick="showSection('inicio')" class="menu-item active-admin" id="link-inicio">
+                    <i class="fas fa-home"></i> Inicio
+                </button>
+                <button onclick="showSection('pedidos')" class="menu-item" id="link-pedidos">
+                    <i class="fas fa-shopping-cart"></i> Pedidos
+                </button>
+                <button onclick="showSection('reservas')" class="menu-item" id="link-reservas">
+                    <i class="fas fa-calendar-alt"></i> Servicios
+                </button>
+                <button onclick="showSection('testimonios')" class="menu-item" id="link-testimonios">
+                    <i class="fas fa-comment-dots"></i> Testimonios
+                </button>
+                <button onclick="showSection('productos')" class="menu-item" id="link-productos">
+                    <i class="fas fa-box"></i> Productos
+                </button>
+                <hr>
+                <button onclick="cerrarSesion()" class="menu-item text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </nav>
+        </div>
+
+        <div class="container-fluid py-4" id="page-content-wrapper">
+            <h2 class="mb-4 fw-bold" id="section-title">Resumen Operativo</h2>
+
+            <div id="section-inicio">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="card shadow-sm border-0 h-100" style="border-left: 5px solid #672e8c !important;">
+                        <div class="card-body">
+                            <h6 class="text-muted small fw-bold text-uppercase">🛒 Pedidos</h6>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h3 mb-0 fw-bold" id="pedidos-totales">0</span>
+                                <i class="fas fa-shopping-cart text-muted"></i>
+                            </div>
+                            <hr class="my-2">
+                            <p class="small mb-1">Pendientes: <span class="fw-bold text-warning" id="pedidos-pendientes">0</span></p>
+                            <p class="small mb-0">Pagados: <span class="fw-bold text-success" id="pedidos-pagados">0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card shadow-sm border-0 h-100" style="border-left: 5px solid #ff9f43 !important;">
+                        <div class="card-body">
+                            <h6 class="text-muted small fw-bold text-uppercase">📦 Inventario</h6>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h3 mb-0 fw-bold" id="productos-totales">0</span>
+                                <i class="fas fa-boxes text-muted"></i>
+                            </div>
+                            <hr class="my-2">
+                            <p class="small mb-1">Agotados: <span class="fw-bold text-danger" id="productos-agotados">0</span></p>
+                            <p class="small mb-0">Bajo Stock: <span class="fw-bold text-warning" id="productos-bajo-stock">0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card shadow-sm border-0 h-100" style="border-left: 5px solid #28c76f !important;">
+                        <div class="card-body">
+                            <h6 class="text-muted small fw-bold text-uppercase">🐕 Reservas</h6>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h3 mb-0 fw-bold" id="servicios-totales">0</span>
+                                <i class="fas fa-calendar-check text-muted"></i>
+                            </div>
+                            <hr class="my-2">
+                            <p class="small mb-1">Pendientes: <span class="fw-bold text-primary" id="serv-posibles">0</span></p>
+                            <p class="small mb-1">Confirmadas: <span class="fw-bold text-success" id="serv-confirmadas">0</span></p>
+                            <p class="small mb-1">Finalizadas: <span class="fw-bold text-info" id="serv-finalizadas">0</span></p>
+                            <p class="small mb-0">Canceladas: <span class="fw-bold text-danger" id="serv-canceladas">0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card shadow-sm border-0 h-100" style="border-left: 5px solid #00cfe8 !important;">
+                        <div class="card-body">
+                            <h6 class="text-muted small fw-bold text-uppercase">💬 Testimonios</h6>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h3 mb-0 fw-bold" id="testimonios-totales">0</span>
+                                <i class="fas fa-comments text-muted"></i>
+                            </div>
+                            <hr class="my-2">
+                            <p class="small mb-1">Pendientes: <span class="fw-bold text-warning" id="testimonios-pendientes">0</span></p>
+                            <p class="small mb-0">Respondidos: <span class="fw-bold text-info" id="testimonios-respondidos">0</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <div id="section-pedidos" style="display: none;">
+                <div class="card shadow-sm border-0 p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold">Gestión de Pedidos</h4>
+                        <select id="filtro-estado-pedidos" class="form-select" onchange="filtrarPedidosPorEstado()">
+                            <option value="todos">Todos los estados</option>
+                            <option value="Pendiente">⏳ Pendiente</option>
+                            <option value="Pagado">💰 Pagado</option>
+                            <option value="Enviado">🚚 Enviado</option>
+                            <option value="Cancelado">❌ Cancelado</option> </select>
+                        </select>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th># Pedido</th>
+                                    <th>Cliente / Teléfono</th>
+                                    <th>Ubicación</th>
+                                    <th>Artículos</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                    <th class="text-end">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-pedidos-cuerpo"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-reservas" style="display: none;">
+                <div class="card shadow-sm border-0 p-4">
+                    <ul class="nav nav-tabs mb-4" id="serviciosTabs" role="tablist">
+                        <li class="nav-item">
+                            <button class="nav-link active fw-bold" id="tab-solicitudes" data-bs-toggle="tab" data-bs-target="#panel-solicitudes" type="button">📋 Solicitudes de Reserva</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link fw-bold" id="tab-catalogo" data-bs-toggle="tab" data-bs-target="#panel-catalogo" type="button">🏷️ Mi Catálogo</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="panel-solicitudes">
+                            <div class="d-flex gap-2 mb-3">
+                                <input type="text" id="buscar-reserva-cliente" class="form-control form-control-sm w-25" placeholder="🔍 Buscar cliente..." onkeyup="filtrarGestionReservas()">
+                                <select id="filtro-reserva-estado" class="form-select form-select-sm w-25" onchange="filtrarGestionReservas()">
+                                    <option value="todos">Todos los estados</option>
+                                    <option value="Pendiente">⏳ Pendiente</option>
+                                    <option value="Confirmada">✅ Confirmada</option>
+                                    <option value="Finalizada">🏁 Finalizada</option>
+                                    <option value="Cancelada">❌ Cancelada</option>
+                                </select>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Cliente</th>
+                                            <th>Mascota</th>
+                                            <th>Servicio</th>
+                                            <th>Fechas</th>
+                                            <th>Total</th>
+                                            <th>Estado</th>
+                                            <th class="text-end">Acción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabla-gestion-reservas"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="panel-catalogo">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold m-0">Mis Servicios Ofrecidos</h5>
+                                <div class="d-flex gap-2">
+                                    <select class="form-select form-select-sm w-auto" id="filtro-especie-servicios" onchange="filtrarServicios()">
+                                        <option value="Todos">Todas las especies</option>
+                                        <option value="Perros">Solo Perros 🐕</option>
+                                        <option value="Gatos">Solo Gatos 🐈</option>
+                                        <option value="Ambos">Ambos 🐾</option>
+                                    </select>
+                                    <button class="btn btn-primary btn-sm" onclick="mostrarModalNuevoServicio()">+ Nuevo Servicio</button>
+                                </div>
+                            </div>
+                            <table class="table table-hover">
+                                <tbody id="tabla-reservas-cuerpo"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-testimonios" style="display: none;">
+                <div class="card shadow-sm border-0 p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold m-0">Moderación de Testimonios</h4>
+                        <div class="w-25">
+                            <input type="text" id="buscar-testimonio" class="form-control form-control-sm" placeholder="🔍 Buscar por nombre..." onkeyup="filtrarTestimonios()">
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width: 20%;">Cliente</th>
+                                    <th style="width: 50%;">Comentario / Respuesta</th>
+                                    <th style="width: 15%;">Visible</th>
+                                    <th style="width: 15%;" class="text-end">Acción</th>
+                                </tr>
+                            </thead>
+                            
+                            <tbody id="tabla-testimonios-cuerpo">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-productos" style="display: none;">
+                <div class="card shadow-sm border-0 p-4">
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold m-0">Inventario de Productos</h4>
+                        
+                        <div class="d-flex gap-2 w-75 justify-content-end">
+                            <select id="admin-filtro-stock" class="form-select form-select-sm w-25" onchange="filtrarProductosAdmin()">
+                                <option value="todos">Todos los niveles</option>
+                                <option value="agotado">🚫 Agotados</option>
+                                <option value="parcial">⚠️ Agotadas algunas</option>
+                                <option value="bajo">📉 Bajo Stock</option>
+                                <option value="bueno">✅ Stock Bueno</option>
+                            </select>
+
+                            <input type="text" id="admin-filtro-nombre" class="form-control form-control-sm w-25" placeholder="🔍 Nombre o SKU..." onkeyup="filtrarProductosAdmin()">
+                            
+                            <button class="btn btn-primary btn-sm" onclick="window.mostrarModalNuevoProducto()">+ Nuevo Producto</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Imagen</th>
+                                    <th>SKU</th>
+                                    <th>Producto / Stock</th>
+                                    <th>Categoría</th>
+                                    <th class="text-center">Activo</th>
+                                    <th class="text-end">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-productos-cuerpo">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+                    
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalServicio" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="modalServicioLabel">🐾 Gestionar Servicio</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="formServicio">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Nombre del Servicio</label>
+                            <input type="text" class="form-control" id="ser-nombre" name="nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Descripción</label>
+                            <textarea class="form-control" id="ser-desc" name="descripcion" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">¿Para quién es?</label>
+                            <select class="form-select" id="ser-especie" name="especie">
+                                <option value="Perros">Solo Perros 🐕</option>
+                                <option value="Gatos">Solo Gatos 🐈</option>
+                                <option value="Ambos" selected>Ambos 🐾</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Imagen</label>
+                            <input type="file" class="form-control" id="ser-img" name="imagen_servicio" accept=".webp">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Precio sugerido</label>
+                            <input type="number" class="form-control" id="ser-precio" name="precio_base">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar Servicio</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+<div class="modal fade" id="modalProducto" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="modalProductoLabel">🐾 Gestión de Producto</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formProducto">
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label class="form-label small fw-bold">Nombre del Producto</label>
+                            <input type="text" id="prod-nombre" name="nombre" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold">SKU Principal</label>
+                            <input type="text" id="prod-sku" name="sku" class="form-control">
+                        </div>
+                        <label class="form-label small fw-bold">Categoría</label>
+                            <select name="categoria" id="prod-categoria" class="form-control form-control-sm">
+                                <option value="">Seleccionar...</option>
+                                <option value="Ropa">Ropa</option>
+                                <option value="Hogar">Hogar</option> 
+                                <option value="Snacks">Snacks</option>
+                                <option value="Salud">Salud</option>
+                                <option value="Accesorios">Accesorios</option>
+                            </select>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Imagen Portada (.webp)</label>
+                            <input type="file" name="imagen_portada" class="form-control" accept=".webp">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Imágenes Galería (Máx 4 - .webp)</label>
+                            <input type="file" name="imagenes_galeria" class="form-control" accept=".webp" multiple>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold">Video YouTube 1</label>
+                            <input type="text" id="prod-vid-1" name="video_url_1" class="form-control" placeholder="https://...">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold">Video YouTube 2</label>
+                            <input type="text" id="prod-vid-2" name="video_url_2" class="form-control" placeholder="https://...">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold">Video YouTube 3</label>
+                            <input type="text" id="prod-vid-3" name="video_url_3" class="form-control" placeholder="https://...">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold">Descripción</label>
+                            <textarea id="prod-desc" name="descripcion" class="form-control" rows="2"></textarea>
+                        </div>
+                        
+                        <div class="row g-2 mt-2">
+                            <div class="col-md-3">
+                                <label class="form-label small fw-bold">Peso (kg)</label>
+                                <input type="number" step="0.01" name="peso_kg" id="prod-peso" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small fw-bold">Alto (m)</label>
+                                <input type="number" step="0.01" name="alto_m" id="prod-alto" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small fw-bold">Ancho (m)</label>
+                                <input type="number" step="0.01" name="ancho_m" id="prod-ancho" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small fw-bold">Largo (m)</label>
+                                <input type="number" step="0.01" name="largo_m" id="prod-largo" class="form-control form-control-sm">
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-check form-switch mb-2">
+                                <input class="form-check-input" type="checkbox" id="check-variantes">
+                                <label class="form-check-label fw-bold small">¿Tiene variantes? (Tallas, Colores, etc.)</label>
+                            </div>
+                            <div id="contenedor-variantes" style="display: none;" class="p-3 border rounded bg-light">
+                                <div class="row g-2 mb-2 text-center d-none d-md-flex">
+                                    <div class="col-4 small fw-bold">Nombre (Talla/Color)</div>
+                                    <div class="col-3 small fw-bold">SKU</div>
+                                    <div class="col-3 small fw-bold">Precio</div>
+                                    <div class="col-1 small fw-bold">Stock</div>
+                                    <div class="col-1"></div>
+                                </div>
+                                <div id="lista-variantes"></div>
+                                <button type="button" class="btn btn-sm btn-outline-secondary mt-2" onclick="agregarFilaVariante()">+ Agregar Variante</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-end">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" id="btn-submit-producto" class="btn btn-primary">Guardar en Inventario</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

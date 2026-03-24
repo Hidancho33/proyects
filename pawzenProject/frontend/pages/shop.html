@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawZen Store</title>
+    <link rel="icon" type="image/png" href="../assets/img/Favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/shop.css">
+</head>
+<body>
+    <canvas id="canvas-huellas"></canvas>
+        <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="../assets/img/LogoNav.webp" alt="Logo PawZen" width="80" class="d-inline-block align-text-top me-2">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center align-items-center"> 
+                    <li class="nav-item"><a class="nav-link active" href="../index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#quienes-somos">Quiénes Somos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../assets/docs/portafolio.pdf" target="_blank">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#testimonios">Comunidad</a></li>    
+                    <li class="nav-item"><a class="nav-link" href="../index.html#contacto">Contacto</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="nav-link cart-icon-link" href="carrito.html">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span id="cart-count" class="cart-badge">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-cuenta nav-link btn btn-outline-primary ms-lg-3 px-4 rounded-pill" href="pages/login.html">Mi Cuenta</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-8 d-flex flex-wrap gap-2 mb-3 mb-md-0" id="filtro-categorias">
+            </div>
+
+        <div class="col-md-4">
+            <select class="form-select rounded-pill" id="orden-precio" onchange="ordenarProductos()">
+                <option value="relevancia">Relevancia</option>
+                <option value="menor">Precio: Menor a Mayor</option>
+                <option value="mayor">Precio: Mayor a Menor</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="grid-productos" class="row g-3 g-md-4"></div> 
+</div>
+
+    <div class="container mt-5">
+        <div id="grid-productos" class="row g-4"></div>
+    </div>
+
+<a href="https://wa.me/573151809164?text=¡Hola%20PawZen!%20Vengo%20desde%20la%20página%20web%20y%20necesito%20ayuda." 
+   class="whatsapp-float" 
+   target="_blank">
+   <i class="fa-brands fa-whatsapp my-float"></i>
+</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+/* 🐾 PAWZEN - ESTILOS ESPECÍFICOS DEL CARRITO RECARGADO */
+
+/* 1. FONDO DE PÁGINA (Para que resalten las cards) */
+body {
+    background-color: #f8f5fb !important; /* Un morado casi blanco, muy sutil */
+}
+
+/* 2. TARJETAS DE PRODUCTOS (ITEMS) */
+.cart-item {
+    background: var(--p-white);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+    border: 2px solid #eee;
+}
+
+.cart-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--p-yellow);
+    box-shadow: 0 10px 25px rgba(103, 46, 140, 0.05);
+}
+
+.cart-item img {
+    object-fit: contain;
+    background-color: #fcfcfc;
+    border-radius: 15px;
+    padding: 5px;
+}
+
+/* 3. CAJA DE RESUMEN Y FORMULARIO (CHECKOUT) */
+.checkout-box {
+    background: var(--p-white);
+    padding: 2.5rem;
+    border-radius: 25px;
+    border: 1px solid #eee;
+    box-shadow: 0 15px 40px rgba(103, 46, 140, 0.08);
+    position: sticky;
+    top: 120px;
+}
+
+/* Inputs y Selects estilizados */
+.form-control, .form-select {
+    border-radius: 15px;
+    border: 2px solid #f0f0f0;
+    padding: 12px 18px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--p-purple);
+    box-shadow: 0 0 0 4px rgba(103, 46, 140, 0.1);
+}
+
+/* 🟠 EL BOTÓN DE FINALIZAR (Súper PawZen) */
+.btn-finalizar-paw {
+    background: var(--p-orange);
+    color: var(--p-white) !important;
+    font-family: 'BrotherFont', sans-serif !important;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 50px;
+    padding: 18px;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(236, 128, 45, 0.3);
+}
+
+.btn-finalizar-paw:hover {
+    background: var(--p-purple);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(103, 46, 140, 0.3);
+}
+
+/* 🔔 NOTIFICACIÓN FLOTANTE (Oculta por defecto) */
+.paw-toast {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: var(--p-white);
+    color: var(--p-purple);
+    padding: 1.2rem;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 10000;
+    border-left: 6px solid var(--p-orange);
+    transform: translateX(150%);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.paw-toast.show {
+    transform: translateX(0);
+}
+
+/* ✨ EXPERIENCIA DE CELEBRACIÓN FINAL (Nueva: Blanca y Azul/Morado) */
+#final-animation-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* ⚪ FONDO BLANCO IMPECABLE */
+    background: var(--p-white); 
+    z-index: 11000;
+    display: none; /* Se activa por JS */
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    /* 🔵 TEXTOS EN AZUL/MORADO PAWZEN */
+    color: var(--p-purple); 
+    text-align: center;
+    padding: 30px;
+}
+
+/* Animación de "Brillo" sutil en el fondo blanco */
+@keyframes glow {
+    0% { background-color: var(--p-white); }
+    50% { background-color: #f6f0fa; } /* Un morado casi blanco */
+    100% { background-color: var(--p-white); }
+}
+
+#final-animation-container h1 {
+    font-family: 'BrotherFont', sans-serif !important;
+    font-size: 4rem;
+    /* Color de tu logo */
+    color: var(--p-purple) !important; 
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+#final-animation-container img {
+    max-width: 300px; /* GIF o Imagen grande */
+    margin-bottom: 2.5rem;
+    /* Efecto "Pop" al entrar */
+    animation: bouncePop 0.8s ease-out; 
+}
+
+#final-animation-container p {
+    font-size: 1.3rem;
+    max-width: 650px;
+    font-weight: 500;
+    /* Color de tu logo */
+    color: var(--p-purple) !important; 
+    margin-bottom: 1rem;
+}
+
+/* Texto de espera más sutil */
+#final-animation-container .small-text {
+    font-size: 0.95rem;
+    margin-top: 30px;
+    opacity: 0.7;
+    font-style: italic;
+    color: #555; /* Un gris neutro */
+}
+
+@keyframes bouncePop {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}

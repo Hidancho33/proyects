@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Detalle Producto | PawZen</title>
+    <link rel="icon" type="image/png" href="../assets/img/Favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/shop.css">
+</head>
+<body>
+    <div class="container mt-5 mb-5">
+        <div class="row">
+            <div class="col-12 text-start">
+                <a href="shop.html" class="btn-volver-vitrina">
+                    <i class="fa-solid fa-chevron-left"></i> Volver a la vitrina
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 text-center">
+                <div class="contenedor-img-principal shadow-sm">
+                    <img id="main-img" src="" alt="Cargando...">
+                </div>
+                <div id="thumbs-container" class="d-flex justify-content-center gap-2 mt-3 flex-wrap"></div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="ps-md-4">
+                    <small id="txt-cat" class="text-muted text-uppercase fw-bold"></small>
+                    <h2 id="txt-nombre" class="fw-bold display-6">Cargando...</h2>
+                    <h3 id="txt-precio" class="my-3" style="color: #672e8c; font-weight: 700;"></h3>
+                    <p id="txt-descripcion" class="text-muted fs-5"></p>
+
+                    <div id="video-links" class="mb-4 pt-2 border-top">
+                        <h6 class="fw-bold mb-2">Videos relacionados:</h6>
+                        <div id="container-videos" class="d-flex flex-column gap-1"></div>
+                    </div>
+
+                    <h6 class="fw-bold mb-3">Selecciona una opción:</h6>
+                    <div id="vars-container" class="row g-2 mb-4"></div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="d-flex border rounded-pill overflow-hidden" style="height: 55px; background: #eee;">
+                            <button class="btn px-3 fw-bold" onclick="cambiarCant(-1)">-</button>
+                            <input type="text" id="input-qty" value="1" readonly class="form-control text-center border-0 fw-bold" style="width: 50px; background: transparent;">
+                            <button class="btn px-3 fw-bold" onclick="cambiarCant(1)">+</button>
+                        </div>
+                        <button id="btn-cart" class="btn btn-zen-cart flex-grow-1" disabled>Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/573151809164?text=¡Hola%20PawZen!%20Vengo%20desde%20la%20página%20web%20y%20necesito%20ayuda." 
+   class="whatsapp-float" 
+   target="_blank">
+   <i class="fa-brands fa-whatsapp my-float"></i>
+</a>
+
+    <script src="../js/detalle.js"></script>
+</body>
+</html>

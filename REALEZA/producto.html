@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos</title>
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="shortcut icon" type="image/x-icon" href="./img/Nueva carpeta/Logo Favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+</head>
+
+<body>
+
+    <!--el inicio de la pagina-->
+    <nav>
+        <div>
+        <ul>
+            <li><a id='inicio' href="./index.html">Incio</a></li>
+            <li><a id='producto' href="./producto.html">Productos</a></li>
+            <li><img src="./img/Nueva carpeta/Logo_Pe.png" alt="" class="LogoInicio"></li>
+            <li><a id='contactanos' href="./contactanos.html">Contactanos</a></li>
+            <li><a id='Tendencia' href="./Tendencia.html">Tendencia</a></li>
+            <li>
+                <button class="carrito-nav-btn" onclick="togglePanel()" title="Ver carrito">
+                    🛒
+                    <span class="badge-count" id="badgeCount">0</span>
+                </button>
+            </li>
+        </ul>
+        </div>
+    </nav>
+
+    <header>
+        <div class="container">
+            <center>
+                <img src="./img/Banner/Banner Joyeria.png" alt="" class="BannerProductos">
+            </center>
+        </div>
+
+    </header>
+
+    <!--los productos-->
+    <div class="producto categoria-nav">
+        <ul class="producto-ul">
+            <a href="#Collares"><li class="producto-li">Collares<img src="./img/Iconos/Collar.png"></li></a>
+            <a href="#Aretes"><li class="producto-li">Aretes<img src="./img/Iconos/Aretes.png"></li></a>
+            <a href="#Anillos"><li class="producto-li">Anillos<img src="./img/Iconos/Anillo.png"></li></a>
+            <a href="#Pulseras"><li class="producto-li">Pulseras<img src="./img/Iconos/pulsera.png"></li></a>
+        </ul>
+    </div>
+
+    <!-- Collares-->
+
+    <div id="Collares">
+        <center> <img src="./img/Banner/Banner Collares.jpg" alt="collar de lujo" class="BannerProductos"> </center>
+    </div>
+
+    <!--productos collares-->
+    <div class="producto destacado">
+        <ul>
+            <li class="producto-l2"><b>Collares <em>REALEZA</em></b> <br> <p> <i>Diamantes</i> </p> <br> <p>$2.400.000</p> <img src="./img/Productos/Collares/Cadena Con Diamante.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Collar REALEZA - Diamantes', 2400000, './img/Productos/Collares/Cadena Con Diamante.jpg')">Comprar</button> </li>
+            <li class="producto-l2"><b>Collares <em>REALEZA</em></b> <br> <p> <i>Esmeralda</i> </p> <br> <p>$2.150.000</p> <img src="./img/Productos/Collares/Collar Esmeralda.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Collar REALEZA - Diamantes', 2400000, './img/Productos/Collares/Cadena Con Diamante.jpg')">Comprar</button> </li>
+            <li class="producto-l2"><b>Collares <em>REALEZA</em></b> <br> <p> <i>Zafiro</i> </p> <br> <p>$2.100.000</p> <img src="./img/Productos/Collares/Collar Zafiro.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Collar REALEZA - Esmeralda', 2150000, './img/Productos/Collares/Collar Esmeralda.jpg')">Comprar</button> </li>
+        </ul>
+        <ul>
+            <li class="producto-l2"><b>Collares <em>REALEZA</em></b> <br> <p> <i>Rubí</i> </p> <br> <p>$2.120.000</p> <img src="./img/Productos/Collares/Collar Rubi.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Collar REALEZA - Zafiro', 2100000, './img/Productos/Collares/Collar Zafiro.jpg')">Comprar</button> </li>
+            <li class="producto-l2"><b>Collares <em>REALEZA</em></b> <br> <p> <i>Amatista</i> </p> <br> <p>$1.480.000</p> <img src="./img/Productos/Collares/Collar Amatista.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Collar REALEZA - Rubí', 2120000, './img/Productos/Collares/Collar Rubi.jpg')">Comprar</button> </li>
+            <li class="producto-l2"><b>Collares <em>REALEZA</em></b> <br> <p> <i>Perlas</i> </p> <br> <p>$1.220.000</p> <img src="./img/Productos/Collares/Collar Perlas.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Collar REALEZA - Amatista', 1480000, './img/Productos/Collares/Collar Amatista.jpg')">Comprar</button> </li>
+        </ul>
+    </div>
+
+<!-- Aretes-->
+
+    <div id="Aretes">
+        <center> <img src="./img/Banner/Banner Aretes.jpg" alt="collar de lujo" class="BannerProductos"> </center>
+    </div>
+
+    <!--productos Aretes-->
+    <div class="producto destacado">
+        <ul>
+            <li class="producto-l2"><b>Aretes <em>REALEZA</em></b> <br> <p> <i>Diamantes</i> </p> <br> <p>$850.000</p> <img src="./img/Productos/Aretes/Aretes Diamantes.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Collar REALEZA - Perlas', 1220000, './img/Productos/Collares/Collar Perlas.jpg')">Comprar</button> </li>
+            <li class="producto-l2"><b>Aretes <em>REALEZA</em></b> <br> <p> <i>Esmeralda</i> </p> <br> <p>$720.000</p> <img src="./img/Productos/Aretes/Aretes Esmeraldas.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Aretes REALEZA - Diamantes', 850000, './img/Productos/Aretes/Aretes Diamantes.jpg')">Comprar</button> </li>
+            <li class="producto-l2"><b>Aretes <em>REALEZA</em></b> <br> <p> <i>Zafiro</i> </p> <br> <p>$700.000</p> <img src="./img/Productos/Aretes/Aretes Zafiros.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Aretes REALEZA - Esmeralda', 720000, './img/Productos/Aretes/Aretes Esmeraldas.jpg')">Comprar</button> </li>
+        </ul>
+        <ul>
+            <li class="producto-l2"><b>Aretes <em>REALEZA</em></b> <br> <p> <i>Rubí</i> </p> <br> <p>$710.000</p> <img src="./img/Productos/Aretes/Aretes Rubies.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Aretes REALEZA - Zafiro', 700000, './img/Productos/Aretes/Aretes Zafiros.jpg')">Comprar</button> </li>
+            <li class="producto-l2"><b>Aretes <em>REALEZA</em></b> <br> <p> <i>Amatista</i> </p> <br> <p>$520.000</p> <img src="./img/Productos/Aretes/Aretes Amatista.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Aretes REALEZA - Rubí', 710000, './img/Productos/Aretes/Aretes Rubies.jpg')">Comprar</button> </li>
+            <li class="producto-l2"><b>Aretes <em>REALEZA</em></b> <br> <p> <i>Perlas</i> </p> <br> <p>$560.000</p> <img src="./img/Productos/Aretes/Aretes Perlas.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Aretes REALEZA - Amatista', 520000, './img/Productos/Aretes/Aretes Amatista.jpg')">Comprar</button> </li>
+        </ul>
+    </div>
+
+    <!-- Anillos-->
+
+    <div id="Anillos">
+        <center> <img src="./img/Banner/Banner Anillos.jpg" alt="collar de lujo" class="BannerProductos"> </center>
+    </div>
+
+    <!--productos Anillos-->
+    <div class="producto destacado">
+        <ul>
+            <li class="producto-l2"><b>Anillos <em>REALEZA</em></b> <br> <p> <i>Diamantes</i> </p> <br> <p>$1.200.000</p> <img src="./img/Productos/Anillos/Anillo Diamante.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Aretes REALEZA - Perlas', 560000, './img/Productos/Aretes/Aretes Perlas.jpg')">Comprar</button> </li>
+            <li class="producto-l2"><b>Anillos <em>REALEZA</em></b> <br> <p> <i>Esmeralda</i> </p> <br> <p>$950.000</p> <img src="./img/Productos/Anillos/Anillo Esmeralda.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Anillo REALEZA - Diamantes', 1200000, './img/Productos/Anillos/Anillo Diamante.jpg')">Comprar</button> </li>
+            <li class="producto-l2"><b>Anillos <em>REALEZA</em></b> <br> <p> <i>Zafiro</i> </p> <br> <p>$900.000</p> <img src="./img/Productos/Anillos/Anillo Zafiro.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Anillo REALEZA - Esmeralda', 950000, './img/Productos/Anillos/Anillo Esmeralda.jpg')">Comprar</button> </li>
+        </ul>
+        <ul>
+            <li class="producto-l2"><b>Anillos <em>REALEZA</em></b> <br> <p> <i>Rubí</i> </p> <br> <p>$920.000</p> <img src="./img/Productos/Anillos/Anillo Rubi.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Anillo REALEZA - Zafiro', 900000, './img/Productos/Anillos/Anillo Zafiro.jpg')">Comprar</button> </li>
+            <li class="producto-l2"><b>Anillos <em>REALEZA</em></b> <br> <p> <i>Amatista</i> </p> <br> <p>$650.000</p> <img src="./img/Productos/Anillos/Anillo Amatista.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Anillo REALEZA - Rubí', 920000, './img/Productos/Anillos/Anillo Rubi.jpg')">Comprar</button> </li>
+            <li class="producto-l2"><b>Anillos <em>REALEZA</em></b> <br> <p> <i>Perlas</i> </p> <br> <p>$700.000</p> <img src="./img/Productos/Anillos/Anillo Perla.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Anillo REALEZA - Amatista', 650000, './img/Productos/Anillos/Anillo Amatista.jpg')">Comprar</button> </li>
+        </ul>
+    </div>
+
+    <!-- Pulseras-->
+
+    <div id="Pulseras">
+        <center> <img src="./img/Banner/Banner Pulseras.jpg" alt="collar de lujo" class="BannerProductos"> </center>
+    </div>
+
+    <!--Pulseras-->
+    <div class="producto destacado">
+        <ul>
+            <li class="producto-l2"><b>Pulseras <em>REALEZA</em></b> <br> <p> <i>Diamantes</i>  </p> <br> <p>$1.050.000</p> <img src="./img/Productos/Pulseras/Pulsera Diamantes.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Anillo REALEZA - Perlas', 700000, './img/Productos/Anillos/Anillo Perla.jpg')">Comprar</button></li>
+            <li class="producto-l2"><b>Pulseras <em>REALEZA</em></b> <br> <p> <i>Esmeralda</i> </p> <br> <p>$880.000</p> <img src="./img/Productos/Pulseras/Pulsera Esmeraldas.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Pulsera REALEZA - Diamantes', 1050000, './img/Productos/Pulseras/Pulsera Diamantes.jpg')">Comprar</button></li>
+            <li class="producto-l2"><b>Pulseras <em>REALEZA</em></b> <br> <p> <i>Zafiro</i>  </p> <br> <p>$860.000</p> <img src="./img/Productos/Pulseras/Pulsera Zafiro.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Pulsera REALEZA - Esmeralda', 880000, './img/Productos/Pulseras/Pulsera Esmeraldas.jpg')">Comprar</button></li>
+        </ul>
+        <ul>
+            <li class="producto-l2"><b>Pulseras <em>REALEZA</em></b> <br> <p> <i>Rubí</i> </p> <br> <p>$870.000</p> <img src="./img/Productos/Pulseras/Pulsera Rubi.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Pulsera REALEZA - Zafiro', 860000, './img/Productos/Pulseras/Pulsera Zafiro.jpg')">Comprar</button></li>
+            <li class="producto-l2"><b>Pulseras <em>REALEZA</em></b> <br> <p> <i>Amatista</i> </p> <br> <p>$600.000</p> <img src="./img/Productos/Pulseras/Pulsera Amatistas.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Pulsera REALEZA - Rubí', 870000, './img/Productos/Pulseras/Pulsera Rubi.jpg')">Comprar</button> </li>
+            <li class="producto-l2"><b>Pulseras <em>REALEZA</em></b> <br> <p> <i>Perlas</i> </p> <br> <p>$640.000</p> <img src="./img/Productos/Pulseras/Pulsera Perlas.jpg"> <button type="button" class="btn btn-outline-secondary" onclick="agregarAlCarrito(this, 'Pulsera REALEZA - Amatista', 600000, './img/Productos/Pulseras/Pulsera Amatistas.jpg')">Comprar</button> </li>
+        </ul>
+    </div>
+
+
+
+    </header>
+
+
+
+    <!--pie de pagina-->
+    <footer class="footer">
+        <div class="footer-container">
+            <div>
+                <span class="logo">REALEZA</span>
+            </div>
+            <P class="footer-text">
+                © 2026 REALEZA Accessories. Hecho a mano con pasión y dedicación.
+            </P>
+            <div class="footer-links">
+                <a href="#">Envios</a>
+                <a href="#">Privacidad</a>
+                <a href="#">Termino</a>
+
+            </div>
+
+
+<a href="https://wa.me/573215733923?text=Hola,%20quiero%20información%20sobre%20joyas%20REALEZA"
+   class="whatsapp-btn"
+   target="_blank">💬</a>
+
+
+<!-- ══════════ MODAL: Producto añadido ══════════ -->
+<div id="modalCarrito">
+    <div class="modal-carrito-box">
+        <div class="modal-carrito-header">
+            <span>✔ Producto Añadido Correctamente A Su Carrito De Compra</span>
+            <button onclick="cerrarModal()">✕</button>
+        </div>
+        <div class="modal-carrito-body">
+            <img id="modalImg" class="modal-prod-img" src="" alt="producto">
+            <div class="modal-prod-info">
+                <h5 id="modalNombre"></h5>
+                <p id="modalPrecio"></p>
+                <p id="modalCantidad">Cantidad: 1</p>
+            </div>
+            <div class="modal-resumen">
+                <p id="modalArticulos"></p>
+                <p id="modalTotalProd"></p>
+                <p>Envío total: <strong>$ 10.000</strong></p>
+                <p class="total-final" id="modalTotal"></p>
+            </div>
+        </div>
+        <div class="modal-carrito-footer">
+            <button class="btn-continuar" onclick="cerrarModal()">Continuar Comprando</button>
+            <button class="btn-finalizar" onclick="finalizarCompra()">✔ Finalizar Compra</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ PANEL LATERAL: Carrito completo ══════════ -->
+<div id="panelCarrito">
+    <div class="panel-header">
+        <span>🛒 Mi Carrito</span>
+        <button onclick="togglePanel()">✕</button>
+    </div>
+    <div class="panel-items" id="panelItems">
+        <p class="panel-vacio">Tu carrito está vacío</p>
+    </div>
+    <div class="panel-footer">
+        <p class="total-panel" id="panelTotal">Total: $ 0</p>
+        <button class="btn-vaciar" onclick="vaciarCarrito()">🗑 Vaciar Carrito</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+<script src="./js/conexion.js"></script>
+</body>
+
+ 
+</html>

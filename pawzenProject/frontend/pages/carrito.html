@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Carrito | PawZen</title>
+    <link rel="icon" type="image/png" href="../assets/img/Favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/carrito.css">
+</head>
+
+<body>
+
+    <div class="container mt-5 mb-5">
+        <h2 class="fw-bold mb-5">Tu Carrito <span style="color: var(--p-orange);">🐾</span></h2>
+        <div class="row g-4">
+            
+            <div class="col-lg-8" id="lista-carrito">
+                </div>
+            
+            <div class="col-lg-4">
+                <div class="checkout-box">
+                    <h5 class="fw-bold mb-4">Datos de Entrega</h5>
+                    <div class="mb-3">
+                        <label class="small text-muted mb-1">Tu Nombre Completo</label>
+                        <input type="text" id="cliente-nombre" class="form-control" placeholder="Ej: Ana María García" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small text-muted mb-1">Tu WhatsApp</label>
+                        <input type="number" id="cliente-whatsapp" class="form-control" placeholder="Ej: 3151234567" required>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="small text-muted mb-1">Departamento</label>
+                            <select id="select-departamento" class="form-select" onchange="cargarMunicipios()">
+                                <option value="" selected disabled>Selecciona...</option>
+                                <option value="valle">Valle del Cauca</option>
+                                <option value="antioquia">Antioquia</option>
+                                <option value="cundinamarca">Cundinamarca</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="small text-muted mb-1">Municipio</label>
+                            <select id="select-municipio" class="form-select" onchange="calcularCostoFinal()" disabled>
+                                <option value="" selected disabled>Selecciona...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="small text-muted mb-1">Dirección Exacta</label>
+                        <textarea id="cliente-direccion" class="form-control" placeholder="Ej: Calle 5 #10-20 Apto 301" required></textarea>
+                    </div>
+                    
+                    <h5 class="fw-bold mb-3">Resumen</h5>
+                    <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span id="subtotal-carrito" class="fw-bold">$0</span></div>
+                    <div class="d-flex justify-content-between mb-2"><span>Envío</span><span id="envio-precio" class="fw-bold">$0</span></div>
+                    <hr>
+                    <div class="d-flex justify-content-between h3 fw-bold mt-2"><span>Total</span><span id="total-carrito" style="color: var(--p-orange);">$0</span></div>
+                    
+                    <button id="btn-finalizar" class="btn btn-finalizar-paw w-100 py-3 mt-4">
+                        <i class="fab fa-whatsapp me-2"></i> Finalizar Compra
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="paw-toast" class="paw-toast">
+        <i class="fas fa-paw"></i>
+        <div>
+            <h6 class="fw-bold mb-1">¡Pedido Enviado! 🐾</h6>
+            <p class="small mb-0">Redirigiendo a WhatsApp para ultimar detalles...</p>
+        </div>
+    </div>
+
+    <div id="final-animation-container">
+        <img src="../assets/img/celebracion.gif" alt="Gracias por tu compra">
+        <h1 class="display-3 fw-bold">¡GRACIAS POR CONFIAR EN PAWZEN!</h1>
+        <p class="lead">Tu familia multiespecie te lo agradece.🐾</p>
+        <p class="small mt-3">Redireccionando al inicio...</p>
+    </div>
+    <div id="final-animation-container">
+        <img src="../assets/img/celebracion.gif" alt="Gracias por tu compra">
+        <h1>¡GRACIAS POR CONFIAR EN PAWZEN!</h1>
+        <p>¡Pedido enviado con éxito a PawZen!</p>
+        <p>Estamos redirigiendo a WhatsApp para ultimar detalles y continuar con el proceso de compra.🐾</p>
+        <p class="small-text mt-4">Redireccionando al inicio...</p>
+    </div>
+
+    <a href="https://wa.me/573151809164?text=¡Hola%20PawZen!%20Vengo%20desde%20la%20página%20web%20y%20necesito%20ayuda." 
+    class="whatsapp-float" 
+    target="_blank">
+    <i class="fa-brands fa-whatsapp my-float"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/carrito.js"></script>
+</body>
+</html>
